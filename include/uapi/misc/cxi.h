@@ -862,7 +862,7 @@ enum cxi_svc_member_type {
 	CXI_SVC_MEMBER_IGNORE,
 	CXI_SVC_MEMBER_UID,
 	CXI_SVC_MEMBER_GID,
-
+	CXI_SVC_MEMBER_NET_NS,
 	CXI_SVC_MEMBER_MAX,
 };
 
@@ -922,6 +922,7 @@ struct cxi_svc_desc {
 		union cxi_svc_member {
 			__kernel_uid_t  uid;
 			__kernel_gid_t  gid;
+			unsigned int  netns;
 		} svc_member;
 		enum cxi_svc_member_type type;
 	} members[CXI_SVC_MAX_MEMBERS];
